@@ -120,6 +120,9 @@
   .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
   .story:hover .thumb img{transform:scale(1.04)}
   .thumb .rank{position:absolute;left:12px;bottom:10px;font:800 13px "Bricolage Grotesque";color:#fff;background:rgba(0,0,0,.55);padding:4px 10px;border-radius:99px}
+  .thumb .when{position:absolute;right:12px;top:10px;font:600 12px Inter,sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:3px 9px;border-radius:99px}
+  .thumb.art{display:grid;place-items:center;background:linear-gradient(135deg,var(--g1),var(--g2))}
+  .thumb.art .emoji{font-size:64px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.25))}
   .story h3{margin-top:4px}
   .story .facts{color:var(--ink-2)}
   .lead-story{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr;gap:0}
@@ -232,14 +235,14 @@
 <section class="hero">
   <div class="sun" aria-hidden="true"></div>
   <div class="hero-inner">
-    <p class="kicker">Spring Break 2027 News · Updated November 23, 2026</p>
+    <p class="kicker">Spring Break 2027 News · Updated December 2, 2026</p>
     <h1>Spring Break<br><em>2027 News</em></h1>
-    <p class="lede">An early Easter moves peak spring break into March 6–28. Tour operators have opened early-bird pricing, Ultra and LVIN Cabo have named headliners, and Florida beach towns have posted their March rules.</p>
+    <p class="lede">An early Easter moves peak spring break into March 6–28, and most colleges break March 8–12 or March 15–19. Ultra tickets are on sale, South Padre has its first big concert, and early-bird prices are starting to rise.</p>
     <div class="hero-stats">
       <div><b id="cd">–</b><span>days until peak weeks start (Mar 6)</span></div>
       <div><b>Mar 28</b><span>Easter 2027</span></div>
+      <div><b>16 of 37</b><span>colleges checked are off Mar 15–19</span></div>
       <div><b>$749</b><span>lowest all-inclusive package seen</span></div>
-      <div><b>$375</b><span>early-bird savings per room</span></div>
     </div>
     <div class="hero-chips">
       <p>⚡ Quick start: tap a prompt</p>
@@ -282,7 +285,7 @@
     <div class="section-head">
       <p class="eyebrow">2027 calendar</p>
       <h2>Early Easter, early peak</h2>
-      <p>Easter falls on <b>March 28, 2027</b>, which pulls the peak spring break window into <b>March 6–28</b>. The busiest college travel weeks are projected to start <b>March 8</b> and <b>March 15</b>.</p>
+      <p>Easter falls on <b>March 28, 2027</b>, which pulls the peak spring break window into <b>March 6–28</b>. The busiest college travel weeks start <b>March 8</b> and <b>March 15</b>: of 37 university calendars checked, 15 break March 8–12 and 16 break March 15–19.</p>
     </div>
     <div class="timeline" id="weekGrid"></div>
   </section>
@@ -359,7 +362,7 @@
       <details><summary>Where is everyone going in 2027?</summary><p>Early group bookings put Cancún at #1, then Punta Cana, Nassau, South Padre Island and Cabo San Lucas. Miami, Las Vegas, Lake Havasu, Panama City Beach and Fort Lauderdale round out the top 10.</p></details>
       <details><summary>How much does a 2027 package cost?</summary><p>Early 2027 all-inclusive air-and-hotel prices range from about $749 per person (select Riviera Maya resorts) to $2,491 (top-tier Punta Cana resorts). Cabo averages around $1,249 and Nassau about $1,398.</p></details>
       <details><summary>Can I drink on the beach?</summary><p>Not in several Florida spots. Panama City Beach bans alcohol on the sand all of March, and Fort Lauderdale bans alcohol, coolers, tents and amplified music on the beach. Miami Beach runs DUI checkpoints, bag checks and early liquor-store curfews.</p></details>
-      <details><summary>How current is this page?</summary><p>The news was compiled on November 23, 2026. Every card has an ✦ Ask button that asks your chosen AI assistant to search the web for the latest, with sources and dates.</p></details>
+      <details><summary>How current is this page?</summary><p>The news was last updated on December 2, 2026. Every card has an ✦ Ask button that asks your chosen AI assistant to search the web for the latest, with sources and dates.</p></details>
     </div>
   </section>
 </div>
@@ -372,7 +375,7 @@
       <div><h4>News</h4><ul><li><a href="#stories">Top stories</a></li><li><a href="#rules">Beach rules</a></li><li><a href="#prices">Prices</a></li><li><a href="#lineups">Lineups</a></li></ul></div>
       <div><h4>Springbreak.com</h4><ul><li><a href="https://springbreak.com/">Spring Break 2027 guide</a></li><li><a href="https://springbreak.com/when-is-my-spring-break.html">School dates</a></li><li><a href="https://cancun.springbreak.com/">Cancún 2027</a></li></ul></div>
     </div>
-    <p class="fine">News compiled November 23, 2026 from student tour operators (STS Travel, Inertia Tours, Lamacchia Travel, BreakNow, LVIN Cabo), festival promoters and city and county officials. Prices, lineups and rules change. Confirm with the seller or city before you travel. Drink responsibly; most U.S. destinations require you to be 21 to drink.</p>
+    <p class="fine">News updated December 2, 2026 from student tour operators (STS Travel, Inertia Tours, Lamacchia Travel, BreakNow, LVIN Cabo), festival promoters and ticket sellers, university calendars, local news and city and county officials. Prices, lineups and rules change. Confirm with the seller or city before you travel. Drink responsibly; most U.S. destinations require you to be 21 to drink.</p>
   </div>
 </footer>
 
@@ -398,45 +401,67 @@
   // Puerto Vallarta is in the news but unranked
   const extraDest = ["Puerto Vallarta"];
 
+  // `date` = when the story was last updated. `art` = emoji + gradient header when there's no photo.
   const stories = [
-    {lead:true, img:IMG("cancun-beach.jpg"), alt:"Turquoise water and white sand on a Cancún beach", rank:"#1 Cancún",
-     eyebrow:"Rankings · Caribbean & Mexico", title:"Cancún leads 2027 group bookings, with Punta Cana and Nassau close behind",
+    {lead:true, img:IMG("cancun-beach.jpg"), alt:"Turquoise water and white sand on a Cancún beach", rank:"#1 Cancún", date:"Updated Dec 2",
+     eyebrow:"Rankings · Caribbean & Mexico", title:"Cancún leads 2027 group bookings as STS Travel names its resorts",
      facts:["STS Travel reports Cancún (#1), Punta Cana (#2), Nassau (#3) and Cabo San Lucas (#5) leading 2027 group bookings.",
-            "Cancún's draw: high-capacity beachfront resorts like Grand Oasis Cancún and party packages covering Coco Bongo, Mandala and Mandala Beach.",
-            "In Nassau, demand centers on all-inclusive group stays like Breezes Resort and Atlantis day parties."],
+            "STS's 2027 resorts: Grand Oasis Cancún; Riu Santa Fe in Cabo (1,400+ rooms); Riu Republica, Barceló Bávaro Palace and Occidental Caribe in Punta Cana; Breezes Resort in Nassau (375 rooms).",
+            "Events include a four-hour Cancún party cruise, a Cabo party cruise, Punta Cana VIP nightlife and a Nassau Beach Bash with DJ Evan Wilder.",
+            "Cancún's party packages cover Coco Bongo, Mandala and Mandala Beach; Nassau demand also centers on Atlantis day parties."],
      badge:["b-ok","Reported"],
-     prompt:"What's the latest on Spring Break 2027 group bookings for Cancún, Punta Cana, Nassau and Cabo San Lucas? Rank them by current bookings, list the top resorts and party packages each tour operator is selling, and say which weeks are filling up fastest."},
-    {img:IMG("miami-marina.jpg"), alt:"Sunset over a Miami marina and skyline", rank:"#6 Miami",
-     eyebrow:"Festivals · Miami", title:"Miami's peak week lines up with Ultra, Miami Music Week and WMC",
-     facts:["Miami Music Week runs March 22–28, the Winter Music Conference March 24–26, and Ultra Music Festival March 26–28.",
-            "Ultra's Phase 1 headliners include Calvin Harris, Martin Garrix and a world-debut Marshmello B2B Subtronics set."],
-     badge:["b-ok","Confirmed"],
-     prompt:"Plan a Miami spring break 2027 trip around Ultra Music Festival (March 26–28), Miami Music Week (March 22–28) and the Winter Music Conference (March 24–26). Give ticket prices, the full announced lineups, the best pool parties and where to stay near Bayfront Park."},
+     prompt:"What's the latest on Spring Break 2027 group bookings for Cancún, Punta Cana, Nassau and Cabo San Lucas? STS Travel lists Grand Oasis Cancún, Riu Santa Fe (Cabo), Riu Republica, Barceló Bávaro Palace and Occidental Caribe (Punta Cana) and Breezes (Nassau). Rank the destinations by current bookings, compare those resorts and their party packages, and say which weeks are filling up fastest."},
+    {img:IMG("miami-marina.jpg"), alt:"Sunset over a Miami marina and skyline", rank:"#6 Miami", date:"Updated Dec 2",
+     eyebrow:"Festivals · Miami", title:"Ultra 2027 tickets on sale after a sold-out 2026; Phase 2 still to come",
+     facts:["Ultra's 27th edition runs March 26–28 at Bayfront Park, overlapping Miami Music Week (March 22–28) and the Winter Music Conference (March 24–26).",
+            "The initial lineup has more than 25 headliners, including Calvin Harris, Martin Garrix, Dom Dolla, Armin van Buuren, Steve Aoki, Alison Wonderland and SOFI TUKKER.",
+            "Debuts include Marshmello B2B Subtronics, Afrojack's first live set at Ultra Miami, and Boris Brejcha B2B Eric Prydz presents Cirez D.",
+            "Ultra 2026 sold out with 165,000 fans over three days. No Phase 2 lineup has been announced yet."],
+     badge:["b-ok","On sale"],
+     prompt:"Plan a Miami spring break 2027 trip around Ultra Music Festival (March 26–28, Bayfront Park), Miami Music Week (March 22–28) and the Winter Music Conference (March 24–26). Has Ultra announced its Phase 2 lineup yet? Give current ticket tiers and prices, the full lineup, the best pool parties and where to stay near Bayfront Park."},
+    {art:["🎓","#6a3df0","#0e8f9c"], rank:"Dates", date:"Nov 4",
+     eyebrow:"Calendar · Colleges", title:"Most colleges break March 8–12 or March 15–19",
+     facts:["A check of 37 university calendars found 16 schools off March 15–19 and 15 off March 8–12.",
+            "March 15–19: Ohio State, NC State, Florida State, Florida, UT Austin, Kentucky, Kansas, Iowa, Maryland, USC and Vanderbilt, among others.",
+            "March 8–12: Penn, UVA, Duke, Notre Dame, Penn State, Virginia Tech, LSU, Tennessee, Ole Miss and Arizona State, among others.",
+            "Outliers: Georgetown starts Feb 27; MIT, Oregon and Wisconsin break March 22–26; Cornell's break runs March 27 – April 4."],
+     badge:["b-ok","Registrar data"],
+     prompt:"When is my college's spring break in 2027? Most universities are off March 8–12 or March 15–19. Check my school's official 2026-27 academic calendar and tell me which spring break destinations and events line up with that week."},
+    {art:["🎤","#ff3d7f","#ffb627"], rank:"#4 South Padre", date:"New",
+     eyebrow:"Concerts · South Padre Island", title:"Fetty Wap and Kid Ink headline South Padre Island Takeover ’27",
+     facts:["The show is Friday, March 19, 2027 at the Cameron County Amphitheater in Isla Blanca Park. Doors open at 7 PM.",
+            "Presale tickets: $49 general admission, $79 VIP Pit and $129 Super VIP (limited to 200).",
+            "Tickets went on sale November 27, 2026. Other South Padre club lineups are expected in January."],
+     badge:["b-ok","Tickets on sale"],
+     prompt:"Tell me about the South Padre Island Takeover '27 concert with Fetty Wap and Kid Ink on March 19, 2027 at the Cameron County Amphitheater. Are tickets still available, what do GA, VIP Pit and Super VIP include, and what other South Padre spring break 2027 concerts have been announced?"},
     {img:IMG("cabo-cove.jpg"), alt:"Moonlit cove and rock formations in Cabo San Lucas", rank:"#5 Cabo",
      eyebrow:"Lineups · Cabo San Lucas", title:"LVIN Cabo names weekly headliners for March 2027",
      facts:["SIDEPIECE (Mar 7–11), It's Murph (Mar 14–18), Odd Mob (Mar 21–25) and Whethan (Mar 28–Apr 1).",
+            "It's Murph also makes an Ultra Miami debut on March 26–28.",
             "Cabo and Puerto Vallarta show strong early bookings, with dry desert-beach weather and the tail end of whale-watching season."],
      badge:["b-ok","Confirmed"],
      prompt:"Compare the LVIN Cabo spring break 2027 weeks: SIDEPIECE (March 7–11), It's Murph (March 14–18), Odd Mob (March 21–25) and Whethan (March 28–April 1). What does each 4-night package cost, what events are included, and how does the $20 deposit payment plan work?"},
-    {img:IMG("fort-lauderdale.jpg"), alt:"Aerial view of Fort Lauderdale beach and hotels", rank:"#10 Ft. Lauderdale",
-     eyebrow:"Local rules · Florida", title:"Fort Lauderdale and Panama City Beach keep their March crackdowns",
-     facts:["Fort Lauderdale bans alcohol, coolers, tents, tables and amplified music on the beach, plus motorized scooters on the barrier island.",
-            "Panama City Beach keeps its all-March ban on alcohol on the sand, with zero tolerance for underage drinking."],
+    {img:IMG("fort-lauderdale.jpg"), alt:"Aerial view of Fort Lauderdale beach and hotels", rank:"#10 Ft. Lauderdale", date:"Updated Dec 2",
+     eyebrow:"Local rules · Florida", title:"Florida's March crackdowns continue; 2027 rules not posted yet",
+     facts:["Fort Lauderdale's 2026 ordinance banned outdoor alcohol sales and open containers in entertainment districts, on top of beach bans on alcohol, coolers, tents and loud music.",
+            "One beach pub said the ban cut sales sharply, since about 30% of its sales were to-go drinks.",
+            "Panama City Beach keeps its all-March ban on alcohol on the sand. Neither city nor Miami Beach has published 2027 rules yet; Miami Beach usually confirms its measures in February."],
      badge:["b-hot","Enforced"],
-     prompt:"What are the official 2027 spring break rules in Fort Lauderdale, Panama City Beach and Miami Beach? List beach alcohol bans, cooler and speaker rules, parking fees, curfews, ID checks and fines, with links to each city's official page."},
-    {img:IMG("miami-beach.png"), alt:"High-rise hotels behind a Miami Beach shoreline", rank:"Deals",
-     eyebrow:"Prices · Early-bird deals", title:"Early-bird prices open: from $749 all-inclusive, up to $375 off",
+     prompt:"Have Fort Lauderdale, Panama City Beach or Miami Beach announced their official 2027 spring break rules yet? List beach alcohol bans, open-container and to-go drink rules, cooler and speaker rules, parking fees, curfews, ID checks and fines, with links to each city's official page."},
+    {img:IMG("miami-beach.png"), alt:"High-rise hotels behind a Miami Beach shoreline", rank:"Deals", date:"Updated Dec 2",
+     eyebrow:"Prices · Early-bird deals", title:"Early-bird window closing: prices start to rise in December",
      facts:["Riviera Maya air-and-hotel packages start around $749 per person via Lamacchia Travel.",
-            "BreakNow is offering up to $375 off per room for bookings finalized before late November 2026."],
-     badge:["b-mid","Ends soon"],
-     prompt:"Which Spring Break 2027 early-bird deals are still open right now? Compare STS Travel, Inertia Tours, StudentCity, BreakNow and Lamacchia Travel: discount amount, deadline, deposit, and the cheapest all-inclusive package for Cancún, Punta Cana, Cabo and Nassau."},
+            "STS Travel's booking guide lists Cancún hotel-only packages from $603 per person and calls July–October the best early-bird window.",
+            "BreakNow's offer of up to $375 off per room ended with late-November bookings."],
+     badge:["b-mid","Prices rising"],
+     prompt:"Which Spring Break 2027 deals are still open now that the early-bird deadlines have passed? Compare STS Travel, Inertia Tours, StudentCity, BreakNow and Lamacchia Travel: current discount, deadline, deposit, and the cheapest all-inclusive package for Cancún, Punta Cana, Cabo and Nassau."},
   ];
 
   const weeks = [
-    {range:"Feb 28 – Mar 7", tag:["b-tba","Early"], note:"First Inertia Tours week for South Padre and Fort Lauderdale. Smaller crowds."},
-    {range:"Mar 7 – Mar 14", tag:["b-hot","🔥 Busiest"], note:"Projected busiest college week starts Mar 8. LVIN Cabo: SIDEPIECE."},
-    {range:"Mar 14 – Mar 21", tag:["b-hot","🔥 Busiest"], note:"Second busiest week starts Mar 15. LVIN Cabo: It's Murph."},
-    {range:"Mar 21 – Mar 28", tag:["b-mid","Peak"], note:"Miami Music Week, WMC and Ultra (Mar 26–28). Easter Sunday Mar 28."},
+    {range:"Feb 28 – Mar 7", tag:["b-tba","Early"], note:"First Inertia Tours week for South Padre and Fort Lauderdale. Georgetown and Temple break now."},
+    {range:"Mar 7 – Mar 14", tag:["b-hot","🔥 Busiest"], note:"15 of 37 colleges off Mar 8–12, incl. Penn State, Duke, LSU. LVIN Cabo: SIDEPIECE."},
+    {range:"Mar 14 – Mar 21", tag:["b-hot","🔥 Busiest"], note:"16 of 37 colleges off Mar 15–19, incl. Ohio State, UT Austin, Florida. SPI Takeover Mar 19."},
+    {range:"Mar 21 – Mar 28", tag:["b-mid","Peak"], note:"Miami Music Week, WMC and Ultra (Mar 26–28). MIT, Oregon, Wisconsin off. Easter Mar 28."},
   ];
 
   const prices = [
@@ -450,14 +475,17 @@
      detail:"All-inclusive flight + resort bundles for 6–7 nights, depending on resort tier."},
     {dest:"South Padre & Fort Lauderdale", rank:"4 & 10", price:"4 weeks", unit:"Feb 28 – Mar 28", seller:"Inertia Tours",
      detail:"Inertia Tours has opened its 2027 trip schedules across four main weeks for South Padre Island and Fort Lauderdale."},
-    {dest:"Early-booking discount", rank:null, price:"Up to $375", unit:"off per room", seller:"BreakNow",
-     detail:"Early-bird promotion for bookings finalized before late November 2026."},
+    {dest:"Cancún hotel-only", rank:1, price:"$603", unit:"from, per person", seller:"STS Travel",
+     detail:"Early-bird hotel-only price from STS Travel's booking guide. BreakNow's up-to-$375-off deal ended with late-November bookings."},
   ];
 
   const lineups = [
     {dest:"Miami & South Beach", rank:6, event:"Ultra Music Festival", when:"Mar 26–28, 2027 · Bayfront Park", status:"ok",
-     artists:["Calvin Harris","Martin Garrix","Armin van Buuren","Dom Dolla","Steve Aoki","Afrojack","Marshmello B2B Subtronics"],
-     extra:[{b:"Miami Music Week",s:"Mar 22–28"},{b:"Winter Music Conference",s:"Mar 24–26"}], note:"Phase 1 headliners. The Marshmello B2B Subtronics set is a world debut."},
+     artists:["Calvin Harris","Martin Garrix","Armin van Buuren","Dom Dolla","Steve Aoki","Afrojack (live)","Alison Wonderland","SOFI TUKKER","Marshmello B2B Subtronics","Boris Brejcha B2B Cirez D","Boys Noize","it's murph.","Sara Landry"],
+     extra:[{b:"Miami Music Week",s:"Mar 22–28"},{b:"Winter Music Conference",s:"Mar 24–26"}], note:"Phase 1: 25+ headliners, tickets on sale now. Phase 2 not announced yet. Ultra 2026 sold out (165,000 fans)."},
+    {dest:"South Padre Island", rank:4, event:"South Padre Island Takeover ’27", when:"Fri Mar 19, 2027 · Cameron County Amphitheater", status:"ok",
+     artists:["Fetty Wap","Kid Ink"],
+     extra:[{b:"General admission",s:"$49 presale"},{b:"VIP Pit",s:"$79 presale"},{b:"Super VIP",s:"$129, limited to 200"}], note:"Tickets on sale since Nov 27. Other South Padre club lineups expected in January."},
     {dest:"Cabo San Lucas", rank:5, event:"LVIN Cabo weekly headliners", when:"March 2027", status:"ok", artists:[],
      extra:[{b:"SIDEPIECE",s:"Mar 7–11"},{b:"It's Murph",s:"Mar 14–18"},{b:"Odd Mob",s:"Mar 21–25"},{b:"Whethan",s:"Mar 28 – Apr 1"}]},
     {dest:"Cancún", rank:1, event:"STS Travel residencies", when:"Headliners usually announced by January", status:"mid", artists:[],
@@ -469,7 +497,7 @@
     {dest:"Miami Beach", rank:6, level:["b-hot","Strict"], src:"https://www.miamibeachfl.gov/",
      items:["$100 flat-rate visitor parking at garages","DUI checkpoints and bag checks at beach entrances","Early liquor-store curfews","Strict 21+ ID and dress codes at Ocean Drive and South Beach clubs"]},
     {dest:"Fort Lauderdale", rank:10, level:["b-hot","Strict"], src:"https://www.fortlauderdale.gov/",
-     items:["No alcohol, coolers, tents, tables or amplified music on the beach","No open containers on downtown sidewalks","No electric or motorized scooters on the barrier island in March"]},
+     items:["No alcohol, coolers, tents, tables or amplified music on the beach","No open containers on downtown sidewalks","2026 ordinance: no outdoor alcohol sales or open containers in entertainment districts","No electric or motorized scooters on the barrier island in March","2027 rules not yet posted"]},
     {dest:"Panama City Beach", rank:9, level:["b-hot","Strict"], src:"https://www.baycountyfl.gov/",
      items:["No alcohol on the sand all of March (possession or drinking)","Extra patrols","Zero tolerance for underage drinking and disorderly conduct"]},
   ];
@@ -479,18 +507,20 @@
     {label:"Dates & where to go", items:[
       ["bestWeek","🗓️ Which week should I go?","Which week should I take for Spring Break 2027? Easter is March 28, 2027 and the busiest college weeks are projected to start March 8 and March 15. Compare crowds, prices and events for each week from Feb 28 to Mar 28."],
       ["topDest","🏆 Top 10 destinations","Rank the top 10 Spring Break 2027 destinations (Cancún, Punta Cana, Nassau, South Padre Island, Cabo San Lucas, Miami, Las Vegas, Lake Havasu, Panama City Beach, Fort Lauderdale) by current bookings, price, party scene and weather."],
+      ["mySchool","🎓 My school's break week","When is my college's spring break in 2027? Most universities are off March 8–12 or March 15–19. Check my school's official 2026-27 calendar and tell me which destinations and events line up with that week."],
       ["usVsIntl","🌎 U.S. vs. international","Should my group do a U.S. or international spring break in 2027? Compare Cancún, Punta Cana and Nassau with South Padre, Miami and Las Vegas on total cost, drinking age, passports, safety and nightlife."],
       ["weather","☀️ March weather","What's the March weather like in Cancún, Punta Cana, Nassau, Cabo, Puerto Vallarta, Miami, Las Vegas and Lake Havasu? Include water temperature and rain risk."],
     ]},
     {label:"Prices & deals", items:[
       ["cheapest","💸 Cheapest 2027 package","What's the cheapest all-inclusive Spring Break 2027 package right now? Compare air-and-hotel prices from STS Travel, Lamacchia Travel, Inertia Tours, StudentCity and BreakNow for Cancún, Punta Cana, Cabo and Nassau."],
-      ["earlyBird","⏰ Early-bird deals still open","Which Spring Break 2027 early-bird deals are still open? List each operator's discount, deadline and deposit, including BreakNow's up to $375 off per room."],
+      ["earlyBird","⏰ Deals still open","Which Spring Break 2027 deals are still open now that most early-bird deadlines have passed? List each operator's current discount, deadline and deposit."],
       ["vip","🎟️ Is a VIP pass worth it?","Is a Cancún spring break 2027 VIP club package worth it? STS Travel says they add $80–$150 to a 7-day stay. Compare what's included with paying club by club at Coco Bongo, Mandala and Mandala Beach."],
       ["payPlan","🧾 Low-deposit payment plans","Which Spring Break 2027 operators offer the lowest deposits and monthly payment plans (like LVIN Cabo's $20 deposit)? Compare refund policies too."],
     ]},
     {label:"Concerts & parties", items:[
       ["festival","🎧 Ultra + spring break plan","Plan a Miami spring break 2027 trip around Ultra Music Festival (March 26–28), Miami Music Week and the Winter Music Conference: tickets, full lineups, pool parties and where to stay."],
       ["cabo","🌵 Best LVIN Cabo week","Which LVIN Cabo week is best for 2027: SIDEPIECE (Mar 7–11), It's Murph (Mar 14–18), Odd Mob (Mar 21–25) or Whethan (Mar 28–Apr 1)? Compare prices and events."],
+      ["spi","🌴 South Padre concerts","What South Padre Island spring break 2027 concerts have been announced? Start with the South Padre Island Takeover '27 (Fetty Wap and Kid Ink, March 19) and list ticket prices, dates and venues."],
       ["vegas","🎰 Vegas pool-club season","What's opening for the 2027 Las Vegas pool-club season in March? List clubs, opening dates, headliners, cover prices and age rules."],
       ["newLineups","📣 New lineup announcements","What new Spring Break 2027 concert and DJ lineups have been announced in the last two weeks, across Cancún, Cabo, Miami, South Padre, Panama City Beach and Las Vegas?"],
     ]},
@@ -532,9 +562,12 @@
     </div>`;
   const $ = id => document.getElementById(id);
 
+  const thumb = s => s.img
+    ? `<div class="thumb"><img src="${s.img}" alt="${esc(s.alt)}"${s.lead ? '' : ' loading="lazy"'}><span class="rank">${s.rank}</span>${s.date ? `<span class="when">${s.date}</span>` : ''}</div>`
+    : `<div class="thumb art" style="--g1:${s.art[1]};--g2:${s.art[2]}" aria-hidden="true"><span class="emoji">${s.art[0]}</span><span class="rank">${s.rank}</span>${s.date ? `<span class="when">${s.date}</span>` : ''}</div>`;
   $('storyGrid').innerHTML = stories.map(s => s.lead ? `
     <article class="card story lead-story">
-      <div class="thumb"><img src="${s.img}" alt="${esc(s.alt)}"><span class="rank">${s.rank}</span></div>
+      ${thumb(s)}
       <div class="lead-body">
         <div class="card-head"><p class="eyebrow">${s.eyebrow}</p><span class="badge ${s.badge[0]}">${s.badge[1]}</span></div>
         <h3>${s.title}</h3>
@@ -543,7 +576,7 @@
       </div>
     </article>` : `
     <article class="card story">
-      <div class="thumb"><img src="${s.img}" alt="${esc(s.alt)}" loading="lazy"><span class="rank">${s.rank}</span></div>
+      ${thumb(s)}
       <div class="card-head"><p class="eyebrow">${s.eyebrow}</p><span class="badge ${s.badge[0]}">${s.badge[1]}</span></div>
       <h3>${s.title}</h3>
       <ul class="facts">${s.facts.map(f=>`<li>${f}</li>`).join('')}</ul>

@@ -25,7 +25,7 @@ All content is at the top of the `<script>` in `index.html`:
 | Prompt chips | `promptGroups` |
 | AI assistants | `ENGINES` |
 
-Photos are in `assets/img/`. News compiled November 23, 2026.
+Photos are in `assets/img/`. News last updated December 2, 2026.
 
 ## Run locally
 
